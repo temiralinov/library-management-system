@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "available": true,
+    "genres": ["programming", "software engineering"]
+  },
+  {
+    "id": 2,
+    "title": "Python Crash Course",
+    "author": "Eric Matthes",
+    "available": false,
+    "genres": ["python", "beginner"]
+  },
+  {
+    "id": 3,
+    "title": "Automate the Boring Stuff with Python",
+    "author": "Al Sweigart",
+    "available": true,
+    "genres": ["python", "automation"]
+  }
+]
