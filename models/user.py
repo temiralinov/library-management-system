@@ -67,6 +67,9 @@ class User:
     def has_in_wishlist(self, book_id):
         return validate_positive_id(book_id, "book_id") in self._wishlist
 
+    def has_borrowed(self, book_id):
+        return validate_positive_id(book_id, "book_id") in self._borrowed_books
+
     def to_dict(self):
         return {
             "user_id": self.user_id,
@@ -107,4 +110,3 @@ def user_from_dict(data):
         wishlist=data.get("wishlist", []),
         history=data.get("history", []),
     )
-

@@ -68,7 +68,7 @@ class LibraryService:
         user = self.get_user(user_id)
         book = self.get_book(book_id)
 
-        if book_id in user.borrowed_books:
+        if user.has_borrowed(book_id):
             raise DuplicateBorrowError("user already borrowed this book")
         if not book.available:
             raise BookUnavailableError(f"book is not available: {book.title}")
@@ -110,4 +110,3 @@ class LibraryService:
 
     def user_history(self, user_id):
         return self.get_user(user_id).history
-

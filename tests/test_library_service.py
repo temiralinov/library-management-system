@@ -46,6 +46,10 @@ class LibraryServiceTest(unittest.TestCase):
         with self.assertRaises(DuplicateBorrowError):
             self.library.borrow_book(1, 2)
 
+    def test_duplicate_check_accepts_string_ids(self):
+        with self.assertRaises(DuplicateBorrowError):
+            self.library.borrow_book("1", "2")
+
     def test_return_book_makes_it_available_for_wishlist(self):
         self.library.add_to_wishlist(2, 2)
         returned = self.library.return_book(1, 2)
@@ -73,4 +77,3 @@ class LibraryServiceTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
