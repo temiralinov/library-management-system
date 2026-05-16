@@ -50,7 +50,10 @@ class ReportService:
             f"Wishlist available now: {', '.join(book.title for book in wishlist_available) or 'none'}",
             "History:",
         ]
-        lines.extend(f"- {line}" for line in history_lines) if history_lines else lines.append("- empty")
+        if history_lines:
+            lines.extend(f"- {line}" for line in history_lines)
+        else:
+            lines.append("- empty")
         return "\n".join(lines)
 
     def full_report(self):
