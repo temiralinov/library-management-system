@@ -14,7 +14,15 @@
     "name": "Mark Lee",
     "role": "faculty",
     "borrowed_books": [],
-    "wishlist": [3],
+    "wishlist": [2, 3],
+    "history": []
+  },
+  {
+    "user_id": 3,
+    "name": "Nina Smith",
+    "role": "student",
+    "borrowed_books": [],
+    "wishlist": [5],
     "history": []
   }
 ]

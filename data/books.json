@@ -19,5 +19,19 @@
     "author": "Al Sweigart",
     "available": true,
     "genres": ["python", "automation"]
+  },
+  {
+    "id": 4,
+    "title": "Design Patterns",
+    "author": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+    "available": true,
+    "genres": ["software design", "oop"]
+  },
+  {
+    "id": 5,
+    "title": "Fluent Python",
+    "author": "Luciano Ramalho",
+    "available": true,
+    "genres": ["python", "advanced"]
   }
 ]
