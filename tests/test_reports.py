@@ -30,8 +30,8 @@ class ReportServiceTest(unittest.TestCase):
         self.assertEqual(summary["available_books"], 1)
         self.assertIn("Wishlist available now: Clean Code", user_report)
         self.assertIn("borrow book #2", user_report)
+        self.assertIn("Alice Johnson", reports.users_report())
 
 
 if __name__ == "__main__":
     unittest.main()
-

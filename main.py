@@ -23,6 +23,7 @@ def build_parser():
 
     subparsers.add_parser("available", help="show available books")
     subparsers.add_parser("report", help="show library state report")
+    subparsers.add_parser("users", help="show registered users")
 
     history_parser = subparsers.add_parser("history", help="show user history and wishlist")
     history_parser.add_argument("--user-id", type=int, required=True)
@@ -73,6 +74,8 @@ def run_command(args):
         print(reports.available_books_report())
     elif args.command == "report":
         print(reports.full_report())
+    elif args.command == "users":
+        print(reports.users_report())
     elif args.command == "history":
         print(reports.user_report(args.user_id))
     elif args.command == "borrow":
@@ -115,4 +118,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
