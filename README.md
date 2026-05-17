@@ -17,6 +17,7 @@ Run commands from the project root:
 
 ```bash
 python3 main.py report
+python3 main.py books
 python3 main.py available
 python3 main.py users
 python3 main.py history --user-id 1
@@ -62,6 +63,7 @@ main.py
 ## Main Features
 
 - Load books and users from JSON.
+- Show the full book catalog with availability status.
 - Show available books.
 - Borrow and return books.
 - Reject unavailable books.
