@@ -22,6 +22,7 @@ def build_parser():
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     subparsers.add_parser("available", help="show available books")
+    subparsers.add_parser("books", help="show all books")
     subparsers.add_parser("report", help="show library state report")
     subparsers.add_parser("users", help="show registered users")
 
@@ -72,6 +73,8 @@ def run_command(args):
 
     if args.command == "available":
         print(reports.available_books_report())
+    elif args.command == "books":
+        print(reports.books_report())
     elif args.command == "report":
         print(reports.full_report())
     elif args.command == "users":

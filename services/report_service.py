@@ -26,6 +26,14 @@ class ReportService:
         lines.extend(f"- #{book.book_id}: {book.summary()}" for book in books)
         return "\n".join(lines)
 
+    def books_report(self):
+        books = sorted(self.library.books, key=lambda book: book.title.lower())
+        if not books:
+            return "Books: none"
+        lines = ["Books:"]
+        lines.extend(f"- #{book.book_id}: {book.summary()}" for book in books)
+        return "\n".join(lines)
+
     def users_report(self):
         users = sorted(self.library.users, key=lambda user: user.name.lower())
         if not users:
@@ -65,7 +73,7 @@ class ReportService:
             f"Borrowed books: {summary['borrowed_books']}",
             f"Registered users: {summary['registered_users']}",
             "",
-            self.available_books_report(),
+            self.books_report(),
             "",
             self.users_report(),
         ]
