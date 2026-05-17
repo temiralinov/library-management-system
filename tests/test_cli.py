@@ -9,35 +9,39 @@ import main as cli
 
 
 class CliTest(unittest.TestCase):
+    def write_demo_files(self, temp_dir, available=True):
+        books_path = Path(temp_dir) / "books.json"
+        users_path = Path(temp_dir) / "users.json"
+        books_path.write_text(
+            json.dumps([
+                {
+                    "id": 1,
+                    "title": "Clean Code",
+                    "author": "Robert C. Martin",
+                    "available": available,
+                    "genres": ["programming"],
+                }
+            ]),
+            encoding="utf-8",
+        )
+        users_path.write_text(
+            json.dumps([
+                {
+                    "user_id": 1,
+                    "name": "Alice Johnson",
+                    "role": "student",
+                    "borrowed_books": [],
+                    "wishlist": [],
+                    "history": [],
+                }
+            ]),
+            encoding="utf-8",
+        )
+        return books_path, users_path
+
     def test_borrow_command_saves_json_changes(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            books_path = Path(temp_dir) / "books.json"
-            users_path = Path(temp_dir) / "users.json"
-            books_path.write_text(
-                json.dumps([
-                    {
-                        "id": 1,
-                        "title": "Clean Code",
-                        "author": "Robert C. Martin",
-                        "available": True,
-                        "genres": ["programming"],
-                    }
-                ]),
-                encoding="utf-8",
-            )
-            users_path.write_text(
-                json.dumps([
-                    {
-                        "user_id": 1,
-                        "name": "Alice Johnson",
-                        "role": "student",
-                        "borrowed_books": [],
-                        "wishlist": [],
-                        "history": [],
-                    }
-                ]),
-                encoding="utf-8",
-            )
+            books_path, users_path = self.write_demo_files(temp_dir)
 
             output = StringIO()
             with redirect_stdout(output):
@@ -62,33 +66,7 @@ class CliTest(unittest.TestCase):
 
     def test_unavailable_book_returns_clean_error(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            books_path = Path(temp_dir) / "books.json"
-            users_path = Path(temp_dir) / "users.json"
-            books_path.write_text(
-                json.dumps([
-                    {
-                        "id": 1,
-                        "title": "Clean Code",
-                        "author": "Robert C. Martin",
-                        "available": False,
-                        "genres": ["programming"],
-                    }
-                ]),
-                encoding="utf-8",
-            )
-            users_path.write_text(
-                json.dumps([
-                    {
-                        "user_id": 1,
-                        "name": "Alice Johnson",
-                        "role": "student",
-                        "borrowed_books": [],
-                        "wishlist": [],
-                        "history": [],
-                    }
-                ]),
-                encoding="utf-8",
-            )
+            books_path, users_path = self.write_demo_files(temp_dir, available=False)
 
             output = StringIO()
             with redirect_stdout(output):
