@@ -64,6 +64,24 @@ class CliTest(unittest.TestCase):
             self.assertFalse(saved_books[0]["available"])
             self.assertEqual(saved_users[0]["borrowed_books"], [1])
 
+    def test_borrowed_command_prints_borrowed_books(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            books_path, users_path = self.write_demo_files(temp_dir, available=False)
+
+            output = StringIO()
+            with redirect_stdout(output):
+                exit_code = cli.main([
+                    "--books",
+                    str(books_path),
+                    "--users",
+                    str(users_path),
+                    "borrowed",
+                ])
+
+            self.assertEqual(exit_code, 0)
+            self.assertIn("Borrowed books:", output.getvalue())
+            self.assertIn("#1: Clean Code", output.getvalue())
+
     def test_unavailable_book_returns_clean_error(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             books_path, users_path = self.write_demo_files(temp_dir, available=False)

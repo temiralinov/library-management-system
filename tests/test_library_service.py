@@ -30,6 +30,10 @@ class LibraryServiceTest(unittest.TestCase):
         titles = [book.title for book in self.library.list_available_books()]
         self.assertEqual(titles, ["Clean Code", "Refactoring"])
 
+    def test_list_borrowed_books(self):
+        titles = [book.title for book in self.library.list_borrowed_books()]
+        self.assertEqual(titles, ["Python Crash Course"])
+
     def test_borrow_available_book_updates_book_and_history(self):
         book = self.library.borrow_book(2, 1)
 

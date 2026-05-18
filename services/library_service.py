@@ -59,6 +59,9 @@ class LibraryService:
     def list_available_books(self):
         return list(self.iter_available_books())
 
+    def list_borrowed_books(self):
+        return [book for book in self._books_by_id.values() if not book.available]
+
     def borrowed_books_for_user(self, user_id):
         user = self.get_user(user_id)
         return [self.get_book(book_id) for book_id in user.borrowed_books]

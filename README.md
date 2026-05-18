@@ -19,6 +19,7 @@ Run commands from the project root:
 python3 main.py report
 python3 main.py books
 python3 main.py available
+python3 main.py borrowed
 python3 main.py users
 python3 main.py history --user-id 1
 python3 main.py borrow --user-id 2 --book-id 1
@@ -65,6 +66,7 @@ main.py
 - Load books and users from JSON.
 - Show the full book catalog with availability status.
 - Show available books.
+- Show borrowed books.
 - Borrow and return books.
 - Reject unavailable books.
 - Reject borrowing the same book twice.
@@ -76,8 +78,8 @@ main.py
 
 Each user has a wishlist of book ids. A user can add or remove a book from the
 wishlist. The command `wishlist-available` shows wishlist books that are
-currently available. Return operations also keep availability and wishlist data
-consistent, so users can see when a wanted book becomes available.
+currently available. After a return, the CLI also shows newly available wishlist
+books for the user who returned the book.
 
 ## Data Structure Choices
 

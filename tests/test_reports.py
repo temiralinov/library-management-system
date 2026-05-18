@@ -29,6 +29,8 @@ class ReportServiceTest(unittest.TestCase):
 
         self.assertEqual(summary["available_books"], 1)
         self.assertIn("Python Crash Course", reports.books_report())
+        self.assertIn("Borrowed books:\n- #2: Python Crash Course", reports.borrowed_books_report())
+        self.assertIn("Borrowed books:\n- #2: Python Crash Course", reports.full_report())
         self.assertIn("Wishlist available now: Clean Code", user_report)
         self.assertIn("borrow book #2", user_report)
         self.assertIn("Alice Johnson", reports.users_report())
